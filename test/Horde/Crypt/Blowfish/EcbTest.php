@@ -87,4 +87,13 @@ class Horde_Crypt_Blowfish_EcbTest extends \PHPUnit\Framework\TestCase
         );
     }
 
+    /**
+     * OpenSSL 3 doesn't load the Blowfish ciphers by default.
+     */
+    public function testDefaultDriver()
+    {
+        $ob = new Horde_Crypt_Blowfish('key');
+
+        $this->assertSame('test', $ob->decrypt($ob->encrypt('test')));
+    }
 }
